@@ -5,6 +5,7 @@ import { getCategory, toolsInCategory, CATEGORIES } from "@/lib/tools-data";
 import type { Tool } from "@/lib/tools-data";
 import { abs } from "@/lib/site";
 import { CategoryIcon, CategoryDot } from "@/components/category-icon";
+import { FxProCategoryBanner } from "@/components/partner/FxProCategoryBanner";
 
 export const Route = createFileRoute("/categories/$slug")({
   loader: ({ params }) => {
@@ -89,6 +90,7 @@ export const Route = createFileRoute("/categories/$slug")({
 
 function CategoryPage() {
   const { category, tools } = Route.useLoaderData();
+  const isTraderCategory = category.slug === "trader";
   const others = CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 8);
   return (
     <SiteLayout>
@@ -101,6 +103,9 @@ function CategoryPage() {
           </h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{category.description}</p>
         </div>
+
+        {isTraderCategory && <FxProCategoryBanner />}
+
         {tools.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             No tools in this category yet. Check back soon.

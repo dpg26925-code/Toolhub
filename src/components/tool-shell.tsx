@@ -5,6 +5,7 @@ import type { Tool, ToolCategory } from "@/lib/tools-data";
 import { TOOLS, toolsInCategory } from "@/lib/tools-data";
 import { getToolContent } from "@/lib/tool-content";
 import { ToolActions } from "@/components/tool-actions";
+import { FxProTraderCallout } from "@/components/partner/FxProTraderCallout";
 
 export function ToolShell({
   tool,
@@ -16,6 +17,7 @@ export function ToolShell({
   children: ReactNode;
 }) {
   const content = getToolContent(tool);
+  const isTraderTool = tool.categorySlug === "trader";
   const related = content.relatedTools
     ? content.relatedTools.map(slug => TOOLS.find((t: Tool) => t.slug === slug)).filter((t): t is Tool => !!t)
     : (category ? toolsInCategory(category.slug).filter((t) => t.slug !== tool.slug).slice(0, 6) : []);
@@ -73,6 +75,10 @@ export function ToolShell({
         <section aria-label="Tool" className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
           {children}
         </section>
+
+        {isTraderTool && (
+          <FxProTraderCallout toolName={tool.name} />
+        )}
 
         <section aria-labelledby="how-to-use" className="mt-14">
           <h2 id="how-to-use" className="text-2xl font-bold tracking-tight">How to use {tool.name}</h2>

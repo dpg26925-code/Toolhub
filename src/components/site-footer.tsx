@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { CONTACT_CONFIG } from "@/lib/contact-config";
 
 export function SiteFooter() {
   return (
@@ -11,6 +12,12 @@ export function SiteFooter() {
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
             The ultimate AI-powered online tool platform for creators, developers and teams.
+          </p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Support:{" "}
+            <a href={`mailto:${CONTACT_CONFIG.supportEmail}`} className="hover:text-foreground underline">
+              {CONTACT_CONFIG.supportEmail}
+            </a>
           </p>
         </div>
         <FooterCol title="Product" links={[

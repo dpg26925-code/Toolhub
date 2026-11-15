@@ -7,16 +7,21 @@ import { CATEGORIES, TOOLS } from "@/lib/tools-data";
 import { CategoryDot } from "@/components/category-icon";
 
 export const Route = createFileRoute("/tools/")({
-  head: () => ({
-    meta: [
-      { title: "All Tools — 30+ Free Online Tools | Nexatools" },
-      { name: "description", content: "Browse every tool available on Nexatools — PDF, image, AI and developer utilities." },
-      { property: "og:title", content: "All Tools — 30+ Free Online Tools | Nexatools" },
-      { property: "og:description", content: "Browse every tool available on Nexatools." },
-      { property: "og:url", content: abs("/tools") },
-    ],
-    links: [{ rel: "canonical", href: abs("/tools") }],
-  }),
+  head: () => {
+    const totalCount = TOOLS.length || 414;
+    const title = `All Tools — ${totalCount}+ Free Online Tools Powered by AI | Nexatools`;
+    const desc = `Browse ${totalCount}+ free, high-performance online tools across ${CATEGORIES.length} categories: PDF, Image, Video, Developer, Trader, and AI utilities. 100% private, no sign-up required.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: abs("/tools") },
+      ],
+      links: [{ rel: "canonical", href: abs("/tools") }],
+    };
+  },
   component: ToolsIndex,
 });
 
