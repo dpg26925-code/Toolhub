@@ -55,20 +55,20 @@ export const Route = createFileRoute("/tools/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
+            "@type": "WebApplication",
             name: tool.name,
             description: description,
             url: url,
-            applicationCategory: "UtilitiesApplication",
+            applicationCategory: content.applicationCategory ?? "UtilitiesApplication",
             applicationSubCategory: category?.name,
-            operatingSystem: "Any (web browser)",
+            operatingSystem: "All",
             browserRequirements: "Requires JavaScript. Requires HTML5.",
             softwareVersion: "1.0",
             inLanguage: "en",
             isAccessibleForFree: true,
             featureList: content.howToUse,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            provider: {
+            offers: { "@type": "Offer", price: "0", priceCurrency: content.priceCurrency ?? "USD" },
+            publisher: {
               "@type": "Organization",
               name: "Nexatools",
               url: abs("/"),
@@ -115,9 +115,9 @@ export const Route = createFileRoute("/tools/$slug")({
               { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
               { "@type": "ListItem", position: 2, name: "Tools", item: abs("/tools") },
               ...(category
-                ? [{ "@type": "ListItem", position: 3, name: category.name, item: abs(`/categories/${category.slug}`) }]
+                ? [{ "@type": "ListItem", position: 3, name: (category.name || category.slug).trim(), item: abs(`/categories/${category.slug}`) }]
                 : []),
-              { "@type": "ListItem", position: category ? 4 : 3, name: tool.name, item: url },
+              { "@type": "ListItem", position: category ? 4 : 3, name: (tool.name || tool.slug).trim(), item: url },
             ],
           }),
         },

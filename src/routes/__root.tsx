@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "Nexatools",
           url: "https://nexatools.cloud",
-          logo: "https://nexatools.cloud/logo.png",
+          logo: "https://nexatools.cloud/favicon.svg",
           description: "Free online tools for PDF, image, video, AI, and developer tasks.",
           sameAs: [
             "https://twitter.com/nexatools",

@@ -15,6 +15,19 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:url", content: abs("/blog") },
     ],
     links: [{ rel: "canonical", href: abs("/blog") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+            { "@type": "ListItem", position: 2, name: "Blog", item: abs("/blog") },
+          ],
+        }),
+      },
+    ],
   }),
   component: BlogIndex,
 });

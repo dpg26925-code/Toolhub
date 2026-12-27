@@ -122,6 +122,45 @@ export function ToolShell({
           </div>
         </section>
 
+        {content.sections && content.sections.length > 0 && (
+          <div className="mt-12 space-y-10">
+            {content.sections.map((sec, idx) => (
+              <section key={idx} className="space-y-4">
+                <h2 className="text-2xl font-bold tracking-tight">{sec.heading}</h2>
+                <div className="prose prose-slate max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
+                  {sec.body.split("\n\n").map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+                {sec.table && (
+                  <div className="overflow-x-auto rounded-xl border border-border bg-card">
+                    <table className="w-full text-sm">
+                      <thead className="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                        <tr>
+                          {sec.table.headers.map((h, hi) => (
+                            <th key={hi} className="px-4 py-2.5 font-semibold">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {sec.table.rows.map((row, ri) => (
+                          <tr key={ri} className="hover:bg-muted/20">
+                            {row.map((cell, ci) => (
+                              <td key={ci} className={`px-4 py-2.5 ${ci === 0 ? "font-medium text-foreground" : "font-mono text-muted-foreground"}`}>
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+        )}
+
         <section aria-labelledby="faq" className="mt-14">
           <h2 id="faq" className="text-2xl font-bold tracking-tight">FAQ about {tool.name}</h2>
           <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-card">

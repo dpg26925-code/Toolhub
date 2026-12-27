@@ -31,6 +31,12 @@ export default function ImageCompressorTool() {
     return () => URL.revokeObjectURL(u);
   }, [file]);
 
+  useEffect(() => {
+    return () => {
+      if (output) URL.revokeObjectURL(output.url);
+    };
+  }, [output]);
+
   const onFile = (f?: File) => {
     if (!f) return;
     if (f.size > MAX) return toast.error("Max file size is 10MB");
@@ -44,21 +50,29 @@ export default function ImageCompressorTool() {
     setBusy(true);
     try {
       const img = new Image();
-      img.src = url;
-      await new Promise((r) => (img.onload = r));
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Could not decode image file"));
+        img.src = url;
+      });
       const canvas = document.createElement("canvas");
       canvas.width = img.width;
       canvas.height = img.height;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+      if (format === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       ctx.drawImage(img, 0, 0);
       const blob: Blob | null = await new Promise((res) =>
         canvas.toBlob((b) => res(b), format, quality / 100),
       );
       if (!blob) return toast.error("Compression failed");
       const outUrl = URL.createObjectURL(blob);
-      if (output) URL.revokeObjectURL(output.url);
       setOutput({ url: outUrl, size: blob.size });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Compression failed");
     } finally {
       setBusy(false);
     }

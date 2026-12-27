@@ -62,7 +62,7 @@ export const Route = createFileRoute("/categories/$slug")({
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
               { "@type": "ListItem", position: 2, name: "Tools", item: abs("/tools") },
-              { "@type": "ListItem", position: 3, name: category.name, item: url },
+              { "@type": "ListItem", position: 3, name: (category.name || category.slug).trim(), item: url },
             ],
           }),
         },

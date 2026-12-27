@@ -185,7 +185,7 @@ export const Route = createFileRoute("/blog/$slug")({
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
               { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE}/blog` },
-              { "@type": "ListItem", position: 3, name: post.title, item: url },
+              { "@type": "ListItem", position: 3, name: (post.title || post.slug).trim(), item: url },
             ],
           }),
           }];

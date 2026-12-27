@@ -1,13 +1,26 @@
 import type { Tool } from "./tools-data";
 
 export type Faq = { q: string; a: string };
+export type ToolSection = {
+  heading: string;
+  body: string;
+  table?: { headers: string[]; rows: string[][] };
+};
 export type ToolContent = {
+  /** Optional custom SEO <title> (50-60 chars) for high-CTR SERP display */
+  seoTitle?: string;
+  /** Optional Schema.org WebApplication category (e.g. FinanceApplication, BusinessApplication) */
+  applicationCategory?: string;
+  /** Optional Schema.org offer currency (defaults to USD) */
+  priceCurrency?: string;
   /** SEO title category label, e.g. "PDF Tool" */
   categoryLabel: string;
   /** Meta description for SEO (150-160 chars) */
   metaDescription?: string;
   /** 400-600 word body copy shown below the tool UI */
   longDescription: string;
+  /** Optional structured SSR H2 sections & static reference tables */
+  sections?: ToolSection[];
   /** Specific real-world scenarios for the tool */
   useCases?: string[];
   /** Step-by-step instructions (5-7 steps) */
@@ -490,7 +503,7 @@ Pair it with our JSON Validator to catch both syntax errors and schema violation
       { q: "What's the difference between this and Prettier?", a: "Prettier is a code formatter for source files; this tool focuses on data payload validation and preservation of data types, making it safer for API debugging and config files." },
       { q: "Does it work with large JSON files?", a: "Files up to 10 MB parse smoothly in-browser. For larger payloads, consider splitting or using the streaming JSON extractor." },
     ],
-    relatedTools: ["csv-to-json", "xml-to-json", "jwt-decoder"],
+    relatedTools: ["csv-to-json", "xml-json", "jwt-decoder"],
   },
   "base64": {
     metaDescription: "Encode and decode Base64 text online for free. Support for UTF-8 and URL-safe formats. Secure, fast, and private in-browser tool.",
@@ -557,7 +570,7 @@ Whether you're writing a meta description within a 160-character limit, drafting
       { q: "Is keyword density important for SEO?", a: "Yes. While there's no 'perfect' percentage, keeping your primary keywords between 1-2% density is generally considered safe and effective for modern SEO." },
       { q: "Can I analyze text in different languages?", a: "Absolutely. Our word counter works by identifying whitespace and punctuation boundaries, which is compatible with most Latin-based and many non-Latin languages." },
     ],
-    relatedTools: ["case-converter", "lorem-ipsum-generator", "slug-generator"],
+    relatedTools: ["case-converter", "lorem-ipsum", "slug-generator"],
   },
   "password-generator": {
     metaDescription: "Generate secure, random passwords online for free. Cryptographically strong, customizable, and 100% private in-browser generator.",
@@ -602,6 +615,8 @@ Use these passwords for new accounts, API keys, or securing local database insta
     ],
   },
   "image-compressor": {
+    seoTitle: "Free Image Compressor Online — Shrink JPG, PNG & WebP (No Upload)",
+    metaDescription: "Compress JPG, PNG & WebP images up to 80% smaller right in your browser with live quality preview. 100% private, zero uploads, no sign-up required.",
     longDescription: "Image compression for the web is a trade-off between file size and perceptual quality, and the right balance depends on where the image will be used. This tool quantizes JPG and WebP images using perceptually-weighted chroma subsampling, which preserves skin tones and edges better than uniform quality reduction. For PNGs, it applies indexed-color quantization and optional Delta filtering.\n\nThe quality slider gives you real-time feedback on file size change, so you can visually compare compression artifacts before downloading.\n\nTypical use cases include reducing hero image weight for Core Web Vitals, preparing email attachments under size limits, and optimizing product photos for e-commerce.",
     howToUse: [
       "Upload a JPG, PNG or WebP image.",
@@ -838,8 +853,9 @@ Whether you're managing complex paid social campaigns on Meta and TikTok, tracki
     relatedTools: ["qr-code-generator", "slug-generator", "word-counter"],
   },
   "13th-month-pay-calculator": {
+    seoTitle: "13th Month Pay Calculator Philippines (2026) — Free Prorated Bonus",
+    metaDescription: "Compute your 2026 Philippine 13th month pay in seconds. Supports prorated months, unpaid absences, allowances & ₱90,000 BIR tax-exempt cap. Free & instant.",
     categoryLabel: "Accounting Tool",
-    metaDescription: "Calculate 13th month pay Philippines for free. Prorated bonus calculator for employees. Instant, accurate, and updated for 2024 tax rules.",
     longDescription: `The 13th month pay is a mandatory benefit in the Philippines, as stipulated under Presidential Decree No. 851. It is equivalent to one-twelfth (1/12) of the total basic salary earned by an employee within a calendar year. All rank-and-file employees who have worked for at least one month are eligible to receive this benefit, regardless of their employment status. 
 
 Our Philippines 13th Month Pay Calculator helps you estimate your year-end bonus by accounting for your monthly basic salary, regular allowances, and any unpaid absences. Under the current BIR (Bureau of Internal Revenue) rules, the 13th month pay and other benefits are tax-exempt up to PHP 90,000. Any amount exceeding this threshold is considered part of your taxable income. The benefit must be paid to employees no later than December 24 of each year.
@@ -888,6 +904,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     relatedTools: ["sss-contribution-calculator", "philhealth-calculator", "bir-withholding-tax-calculator"],
   },
   "pag-ibig-contribution-calculator": {
+    seoTitle: "Pag-IBIG Contribution Calculator 2026 (PH) — Employee & Employer",
+    metaDescription: "Calculate your 2026 Pag-IBIG (HDMF) monthly contribution with the ₱10,000 salary cap. Instant employee & employer share breakdown for Philippine payroll.",
     categoryLabel: "Accounting Tool",
     longDescription: "The Pag-IBIG Contribution Calculator helps Filipino employees and employers estimate their mandatory monthly contributions to the Home Development Mutual Fund (HDMF). Based on the 2024 contribution schedule, it calculates both the employee and employer shares, ensuring you stay compliant with national housing fund requirements.",
     howToUse: [
@@ -905,6 +923,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     ]
   },
   "sss-contribution-calculator": {
+    seoTitle: "SSS Contribution Calculator 2026 (PH) — Table, WISP & ECC",
+    metaDescription: "Compute your 2026 Philippine SSS monthly contribution, WISP provident fund & ECC share by salary bracket. Built for employees, self-employed & OFWs.",
     categoryLabel: "Accounting Tool",
     longDescription: "Stay on top of your Social Security System (SSS) contributions with this specialized calculator for Philippine workers. It incorporates the 2024 contribution brackets, including the mandatory provident fund (WISP) and the Employees' Compensation Commission (ECC) shares. Perfect for freelancers, HR staff, and business owners.",
     howToUse: [
@@ -922,6 +942,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     ]
   },
   "philhealth-calculator": {
+    seoTitle: "PhilHealth Contribution Calculator 2026 (PH) — Monthly Premium",
+    metaDescription: "Calculate your 2026 PhilHealth monthly contribution with automatic ₱10k floor and ₱100k ceiling. See exact employee & employer shares instantly.",
     categoryLabel: "Accounting Tool",
     longDescription: "The PhilHealth Calculator provides an instant estimate of your monthly health insurance premiums in the Philippines. Using the 5.5% premium rate for 2024, it helps you understand the split between your personal contribution and your employer's share, ensuring you are prepared for universal healthcare coverage.",
     howToUse: [
@@ -939,6 +961,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     ]
   },
   "bir-withholding-tax-calculator": {
+    seoTitle: "BIR Withholding Tax Calculator 2026 (PH) — Net Take-Home Pay",
+    metaDescription: "Calculate your 2026 Philippine BIR withholding tax under TRAIN Law. Factor in SSS, PhilHealth & Pag-IBIG to get your exact net take-home pay instantly.",
     categoryLabel: "Accounting Tool",
     longDescription: "Calculate your take-home pay with precision using the BIR Withholding Tax Calculator. Built for the Philippine 2024 tax regime, this tool accounts for the revised TRAIN law tax brackets. It factors in your gross income and mandatory deductions to estimate exactly how much will be withheld by the Bureau of Internal Revenue.",
     howToUse: [
@@ -956,6 +980,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     ]
   },
   "overtime-calculator-philippines": {
+    seoTitle: "Overtime Pay Calculator Philippines (2026) — DOLE & Night Diff",
+    metaDescription: "Calculate Philippine overtime pay for regular days (125%), rest days, holidays & 10% Night Shift Differential using official DOLE multipliers. Free & fast.",
     categoryLabel: "Accounting Tool",
     longDescription: "Accurately compute your extra earnings with the Philippines Overtime Calculator. This tool follows the Philippine Labor Code, applying the correct multipliers for ordinary days, rest days, and holidays. It also includes the Night Shift Differential (NSD) for work performed during the graveyard shift.",
     howToUse: [
@@ -973,6 +999,8 @@ For employees, it provides peace of mind and help with holiday budgeting. For HR
     ]
   },
   "holiday-pay-calculator-ph": {
+    seoTitle: "Holiday Pay Calculator Philippines (2026) — Regular & Special",
+    metaDescription: "Compute 2026 Philippine Regular Holiday (200%), Special Non-Working Day (130%) & Rest Day holiday premiums instantly based on DOLE payroll rules.",
     categoryLabel: "Accounting Tool",
     longDescription: "The Holiday Pay Calculator for the Philippines simplifies the complex rules of 'No Work, No Pay' and premium rates. Whether it is a Regular Holiday or a Special Non-Working Day, this tool helps employees and HR professionals calculate the correct daily compensation based on the latest DOLE guidelines.",
     howToUse: [
@@ -1226,8 +1254,9 @@ The dynamic tiered bracket builder allows you to simulate realistic compensation
     ]
   },
   "coupon-code-generator": {
+    seoTitle: "Bulk Coupon Code Generator — Free Unique Promo Codes & CSV Export",
+    metaDescription: "Generate up to 500 unique, random coupon & promo codes with custom prefixes and one-click CSV/TXT export for Shopify & WooCommerce. Free, no sign-up.",
     categoryLabel: "E-Commerce & Marketing Tool",
-    metaDescription: "Generate cryptographically secure, unique promo and coupon codes in bulk for Shopify, WooCommerce, and marketing campaigns.",
     longDescription: `Promo codes and digital coupons are among the most effective conversion drivers in e-commerce, customer acquisition, and influencer partnerships. However, utilizing generic, easily shared codes (like 'DISCOUNT10') often leads to coupon scraping site leaks and eroded profit margins. Single-use, uniquely generated codes provide controlled exclusivity, precise attribution, and fraud prevention.
 
 The Coupon Code Generator enables e-commerce store owners, affiliate managers, and growth marketers to generate up to 500 cryptographically random, collision-free promo codes in a single click. Powered by the browser's native Web Cryptography API (crypto.getRandomValues), each code is guaranteed unique and unpredictable.
@@ -1322,8 +1351,9 @@ You can select from major Amazon product categories (Apparel, Home & Kitchen, El
     ]
   },
   "youtube-money-calculator": {
+    seoTitle: "YouTube Money Calculator (2026) — Free RPM & Ad Revenue Estimator",
+    metaDescription: "Estimate YouTube earnings per 1,000 views, monthly ad revenue & sponsorships using real niche CPM/RPM presets for Long-Form & Shorts. Instant & free.",
     categoryLabel: "YouTube Creator Tool",
-    metaDescription: "Estimate YouTube channel ad revenue, RPM, and sponsorship earnings based on daily views and niche CPM benchmarks.",
     longDescription: `Monetizing a YouTube channel through the YouTube Partner Program (YPP) is one of the premier ways digital creators build scalable passive income. However, estimating realistic earnings goes far beyond simply multiplying total views by an arbitrary number—it depends heavily on your content niche, audience geography, monetized playback percentages, video duration (mid-roll ads), and brand sponsorships.
 
 The YouTube Money Calculator provides content creators with realistic earnings forecasts by distinguishing between advertiser CPM (Cost Per Mille) and creator RPM (Revenue Per Mille). While advertisers pay CPM for ad impressions, creators earn RPM based on total video views after accounting for YouTube's 45% revenue split, ad-blockers, non-monetized views, and YouTube Premium viewership.
@@ -1512,15 +1542,261 @@ The calculator distinguishes between Short-Term (<1 year, taxed at ordinary inco
       { q: "What is the breakeven price on a stock trade?", a: "The breakeven price is the exact share price required at exit to cover your original purchase price plus all broker commissions and accumulated margin interest fees." },
       { q: "Can I use this calculator for ETFs and fractional shares?", a: "Yes. The calculator accepts decimal share quantities (e.g. 12.5 shares) and works for any stock, ETF (such as SPY or QQQ), or closed-end fund." }
     ]
+  },
+  "driving-distance-calculator": {
+    seoTitle: "Driving Distance Calculator — Miles, Drive Time & Fuel Cost Map",
+    metaDescription: "Calculate exact driving distance in miles or km, estimated travel time, and trip fuel cost between any two cities with interactive map preview. Free online.",
+    categoryLabel: "Travel Tool",
+    longDescription: "Planning a road trip, delivery route, or commute starts with knowing the true driving distance, realistic travel time, and fuel budget between your origin and destination. Unlike straight-line (as-the-crow-flies) calculators, the Driving Distance Calculator estimates road distance and travel duration alongside an interactive OpenStreetMap route preview.\n\nEnter any two cities, addresses, or landmarks to compare distance in miles and kilometers, adjust average driving speed and vehicle fuel economy (MPG or L/100km), and enter local gas prices to calculate total fuel cost and cost per passenger.\n\nIdeal for road trippers, rideshare and delivery drivers, logistics planners, and commuters estimating mileage reimbursement.",
+    howToUse: [
+      "Enter your starting location (city, ZIP code, or address) and destination.",
+      "Click Calculate to view driving distance (miles & km), estimated drive time, and route preview.",
+      "Enter your vehicle's fuel efficiency (MPG or L/100km) and current fuel price to estimate total trip gas cost.",
+      "Toggle round-trip or split costs across passengers for group road trips."
+    ],
+    faqs: [
+      { q: "How is driving distance different from straight-line distance?", a: "Straight-line (great-circle) distance measures the shortest path over the Earth's surface, while driving distance follows actual road networks, highways, and turns—typically 15% to 35% longer." },
+      { q: "Can I switch between miles (MPG) and kilometers (L/100km)?", a: "Yes. You can switch between US imperial units (miles, MPG, $/gallon) and metric units (km, L/100km, $/liter) anytime." },
+      { q: "How accurate is the estimated drive time?", a: "Drive time reflects typical highway and arterial speeds under normal traffic conditions. Allow extra buffer time for rush hour, weather, tolls, or rest stops." },
+      { q: "How is trip fuel cost calculated?", a: "Fuel cost is calculated by dividing total driving distance by your vehicle's MPG (or multiplying by L/100km ÷ 100) and multiplying by your entered fuel price." }
+    ],
+    relatedTools: ["length-converter", "speed-converter", "travel-budget-calculator"]
+  },
+  "chemistry-balancer": {
+    seoTitle: "Chemical Equation Balancer — Free Online Stoichiometry Solver",
+    metaDescription: "Balance any chemical equation instantly with exact stoichiometric coefficients. Supports parentheses, polyatomic ions & redox reactions. Free for students.",
+    categoryLabel: "Science & Chemistry Tool",
+    longDescription: "Balancing chemical equations is a core skill in general chemistry, stoichiometry, and lab preparation—ensuring conservation of mass so every element has the exact same number of atoms on both the reactant and product sides.\n\nOur Chemical Equation Balancer parses standard chemical formulas—including subscripts, parentheses like Ca(OH)2, and multi-reactant reactions—and solves the linear stoichiometry system in milliseconds directly in your browser.\n\nUse it to check homework, verify combustion, acid-base, and synthesis reactions, or quickly grab balanced mole ratios before calculating limiting reactants and theoretical yield.",
+    howToUse: [
+      "Type or paste an unbalanced chemical equation using -> or = (for example: Fe + O2 -> Fe2O3).",
+      "Use proper element capitalization (e.g., Co for cobalt, CO for carbon monoxide) and plain numbers for subscripts.",
+      "Click Balance to compute the smallest whole-number stoichiometric coefficients.",
+      "Verify the atom-by-atom count table on both sides and copy the balanced equation."
+    ],
+    faqs: [
+      { q: "How should I format subscripts and arrows?", a: "Type subscripts as regular numbers right after each element (such as H2O or H2SO4) and separate reactants from products with -> or =." },
+      { q: "Does it support parentheses like Ca(OH)2 or Al2(SO4)3?", a: "Yes. Parentheses and polyatomic groups are expanded automatically when counting atoms on each side of the equation." },
+      { q: "Why does case sensitivity matter in chemical formulas?", a: "Element symbols always start with an uppercase letter followed by an optional lowercase letter. For example, 'Co' is Cobalt while 'CO' is Carbon Monoxide (Carbon + Oxygen)." },
+      { q: "What if an equation cannot be balanced?", a: "Double-check that every element appearing on the reactant side also appears on the product side and that each chemical formula is spelled correctly." }
+    ],
+    relatedTools: ["ph-calculator", "molality-molarity-calculator", "ideal-gas-law-calculator"]
+  },
+  "binary-options-money-management-calculator": {
+    seoTitle: "Binary Options Money Management & Profit Calculator (Free)",
+    metaDescription: "Free Binary Options Money Management & Profit Calculator. Plan compounding sessions, fixed-risk trades, win-rate break-even, and payout tables instantly.",
+    applicationCategory: "FinanceApplication",
+    priceCurrency: "USD",
+    categoryLabel: "Trader Tool",
+    longDescription: "Consistent binary options trading depends far more on disciplined position sizing and session stop-loss rules than on chasing a single high-payout trade. Because binary contracts pay a fixed return (typically 75% to 92%) on winning trades while risking 100% of the stake on losing trades, the payoff asymmetry means a 50% win rate loses money over time.\n\nOur Binary Options Money Management & Profit Calculator models every trade in your session before you risk real capital. Compare Fixed Percentage, Fixed Dollar Stake, Compounding (Profit Reinvestment), and Capped Martingale (Masaniello Lite) side by side, toggle individual WIN/LOSS outcomes to stress-test losing streaks, track peak-to-trough drawdown, and export your full trading plan to CSV.",
+    sections: [
+      {
+        heading: "How Binary Options Money Management Works",
+        body: "Money management defines exactly how much of your account balance you risk on each contract and when you stop trading for the day. With a $100 starting balance, 82% broker payout, and 2% fixed risk ($2.00 initial stake), winning 6 out of 10 trades generates +$9.84 in gross wins versus -$8.00 in losses—a net session profit even with four losing trades. Enforcing a 10% daily stop-loss and 15% take-profit target prevents emotional over-trading during volatile market sessions."
+      },
+      {
+        heading: "Supported Risk Strategies (Fixed Stake, Percentage, Compounding, Martingale)",
+        body: "Fixed Percentage adjusts every trade stake dynamically as a percentage of your current balance (typically 1%–3%), protecting your account during drawdowns. Fixed Amount risks the exact same dollar stake on every trade for simple tracking. Compounding reinvests your previous stake plus a configurable percentage of profit into the next trade during winning streaks, then resets to your base stake after a loss. Capped Martingale multiplies the stake by (100 + Payout%) ÷ Payout% after a loss up to a strict maximum step limit (default 3 steps) so a prolonged streak cannot wipe out your account."
+      },
+      {
+        heading: "Break-Even Win Rate Formula Explained",
+        body: "To stay profitable in binary options, your actual win rate must exceed the mathematical break-even threshold: Break-Even Win Rate = 1 ÷ (1 + Payout Rate). At an 80% payout (0.80), break-even is 1 ÷ 1.80 = 55.56%. At an 82% payout, break-even drops to 54.95%; at 85% payout, it drops to 54.05%. Expectancy per $1 risked equals (Win Probability × Payout Rate) − (Loss Probability × 1)."
+      }
+    ],
+    howToUse: [
+      "Enter your Initial Balance ($) and your broker's Payout Rate (e.g., 82%).",
+      "Select a Money Management Strategy: Fixed %, Fixed Dollar Stake, Compounding, or Capped Martingale.",
+      "Set your Base Risk per trade, Total Trades in Session (1–50), and Expected Wins.",
+      "Configure your Session Stop-Loss (%) and Take-Profit (%) limits to trigger automatic STOP SESSION alerts.",
+      "Click any WIN or LOSS pill in the session table to simulate custom streaks, then click Export CSV to save your plan."
+    ],
+    faqs: [
+      { q: "What is the break-even win rate for binary options trading?", a: "It equals 1 / (1 + Payout Rate). For an 80% payout, you must win at least 55.56% of trades to break even; at an 85% payout, the break-even rate drops to 54.05%." },
+      { q: "What is the safest risk per trade in binary options money management?", a: "Most disciplined traders risk 1% to 3% of their total account balance per trade so a losing streak does not wipe out the account." },
+      { q: "How does binary options compounding work?", a: "Compounding reinvests your previous trade's stake plus profit into the next trade for a short streak (e.g., 3–5 consecutive wins), then resets to the base stake to lock in gains." },
+      { q: "Is Martingale recommended for binary options?", a: "Martingale requires multiplying your stake by roughly 2.2x–2.3x after every loss (at 80% payout), which escalates risk exponentially. Always cap consecutive steps and set a strict daily stop-loss." },
+      { q: "Is this Binary Options Money Management Calculator free to use?", a: "Yes. It runs 100% in your browser with no sign-up required, and you can export your trading plan to CSV." }
+    ],
+    relatedTools: ["martingale-calculator", "risk-reward-calculator", "betting-bankroll-manager", "forex-position-size-calculator"]
+  },
+  "leave-conversion-calculator-ph": {
+    seoTitle: "Leave Conversion & Monetization Calculator Philippines",
+    metaDescription: "Compute unused SIL, Vacation Leave conversion, and Government Terminal Leave (0.0481927 factor) in the Philippines with automatic BIR 10-day tax-exempt split.",
+    applicationCategory: "BusinessApplication",
+    priceCurrency: "PHP",
+    categoryLabel: "Accounting Tool",
+    longDescription: "Converting unused Service Incentive Leave (SIL), company-granted Vacation Leave (VL), or Philippine government terminal leave credits into cash involves distinct formulas for the private and public sectors—plus strict Bureau of Internal Revenue (BIR) tax-exemption rules.\n\nThis Leave Conversion & Monetization Calculator supports both Private Sector (DOLE / BIR) and Government Sector (CSC / DBM) employees in the Philippines. It computes your exact equivalent daily rate, total gross cash monetization, and automatically splits your payout into the BIR Tax-Exempt De Minimis portion versus the Taxable portion.",
+    sections: [
+      {
+        heading: "Private Sector Leave Conversion Formula (DOLE)",
+        body: "Under the Philippine Labor Code and DOLE payroll standards, unused convertible leave credits are valued using the employee's latest basic wage rate. For daily-paid workers, Gross Leave Conversion = Daily Basic Wage × Convertible Leave Days. For monthly-paid employees, the equivalent daily rate is computed as (Monthly Basic Salary × 12) ÷ Working Days Factor—using 261 days/year (21.75 days/month) for a 5-day workweek or 313 days/year (26.08 days/month) for a 6-day workweek. For example, a ₱30,000/month employee on a 261-day factor has a daily rate of ₱1,379.31; converting 10 VL days yields ₱13,793.10."
+      },
+      {
+        heading: "Government Leave Monetization & Terminal Leave Formula (CSC 0.0481927)",
+        body: "For Philippine government officials and employees under Civil Service Commission (CSC) Memorandum Circular No. 2, s. 2016 and DBM guidelines, both regular Leave Monetization and Terminal Leave Benefits (TLB) use the official constant factor 0.0481927 (derived from 12 months ÷ 249 working days). The formula is: Monetized Leave = Highest Monthly Basic Salary × Number of Leave Credits × 0.0481927. At a ₱30,000 monthly salary, 15 leave credits equal ₱30,000 × 15 × 0.0481927 = ₱21,686.72."
+      },
+      {
+        heading: "BIR De Minimis Tax Exemption Rules (10-Day Rule)",
+        body: "For private sector employees, BIR Revenue Regulations classify monetized unused Vacation Leave (VL) and SIL credits up to 10 days per calendar year as tax-exempt de minimis benefits. Vacation Leave days converted beyond 10 days and monetized Sick Leave (SL) credits are generally taxable, unless they can be absorbed within your remaining ₱90,000 annual tax-exempt ceiling for 13th Month Pay and Other Benefits. For government employees, monetized vacation and sick leave credits are 100% exempt from income tax."
+      }
+    ],
+    howToUse: [
+      "Choose your employment sector: Private Sector (DOLE / BIR) or Government Sector (CSC / DBM).",
+      "Enter your Monthly Basic Salary (or Daily Basic Wage for private daily-paid workers) in Philippine Pesos (₱).",
+      "For private monthly-paid employees, select your DOLE working-days factor (261 for 5-day weeks, 313 for 6-day weeks, or custom).",
+      "Enter your unused Vacation Leave / SIL days and Sick Leave days to convert.",
+      "Review the instant breakdown showing Equivalent Daily Rate, Gross Conversion, BIR Tax-Exempt De Minimis portion, and Taxable excess."
+    ],
+    faqs: [
+      { q: "How is unused leave conversion computed in the Philippines (private sector)?", a: "Multiply your latest daily basic wage by the number of unused convertible leave days (Service Incentive Leave or company-granted Vacation Leave). If paid monthly, divide your annual basic salary (Monthly × 12) by your DOLE working-days factor (261 for 5-day weeks or 313 for 6-day weeks)." },
+      { q: "Are monetized unused leave credits taxable under BIR rules?", a: "For private employees, monetized unused Vacation Leave (VL) / SIL up to 10 days per year is tax-exempt as a de minimis benefit. Excess VL days and monetized Sick Leave (SL) are taxable unless covered by the ₱90,000 annual ceiling for 13th month pay and other benefits." },
+      { q: "What is the 0.0481927 factor for Philippine government employees?", a: "Mandated by CSC Memorandum Circular No. 2 (s. 2016), 0.0481927 (12 ÷ 249 working days) converts a government employee's monthly salary into a daily equivalent for Leave Monetization and Terminal Leave Benefits." },
+      { q: "Is government leave monetization exempt from income tax?", a: "Yes. Under BIR rules, monetized vacation and sick leave credits paid to Philippine government officials and employees are fully exempt from income tax." },
+      { q: "How many Service Incentive Leave (SIL) days are mandatory under DOLE?", a: "Under Article 95 of the Labor Code, private sector employees who have served at least one year are entitled to at least 5 days of paid SIL per year, which is commutable to cash if unused." }
+    ],
+    relatedTools: ["13th-month-pay-calculator", "holiday-pay-calculator-ph", "overtime-calculator-philippines", "night-shift-differential-calculator", "bir-withholding-tax-calculator", "philhealth-calculator"]
+  },
+  "bir-vat-calculator-ph": {
+    seoTitle: "BIR VAT & Non-VAT Calculator Philippines (12% VAT / 3%)",
+    metaDescription: "Free Philippine BIR VAT & Non-VAT Calculator. Compute 12% VAT inclusive/exclusive invoices, Output minus Input VAT payable, and 3% Percentage Tax under EOPT.",
+    applicationCategory: "FinanceApplication",
+    priceCurrency: "PHP",
+    categoryLabel: "Accounting Tool",
+    longDescription: "Whether you are issuing a 12% VAT sales invoice with Expanded Withholding Tax (EWT), filing quarterly BIR Form 2550Q, or computing 3% Percentage Tax (BIR Form 2551Q) as a Non-VAT freelancer or MSME, getting the VATable base right is critical to avoid BIR assessment penalties.\n\nOur Philippine BIR VAT & Non-VAT Calculator combines all three workflows in one fast, browser-based workspace—including automatic EWT computation on the VAT-exclusive base, Output minus Input VAT carry-over tracking, and an automatic ₱3,000,000 VAT registration threshold alert.",
+    sections: [
+      {
+        heading: "12% VAT Invoice Computation (Inclusive, Exclusive & EWT)",
+        body: "For VAT-exclusive billing, multiply your net price by 0.12 to get the 12% VAT and add it to the total (e.g., ₱50,000 × 1.12 = ₱56,000 gross invoice). For VAT-inclusive totals, divide by 1.12 to extract VATable Sales (₱56,000 ÷ 1.12 = ₱50,000) and subtract to isolate the ₱6,000 VAT. When your client withholds EWT (Form 2307, commonly 1%, 2%, 5%, 10%, or 15%), BIR rules mandate computing EWT strictly on the VAT-exclusive VATable Sales—never on the VAT-inclusive total."
+      },
+      {
+        heading: "BIR Form 2550Q VAT Payable (Output VAT − Input VAT)",
+        body: "VAT-registered businesses remit the net difference between Output VAT collected on sales (12% of VATable sales) and creditable Input VAT paid on business purchases (12% of VATable purchases plus any prior-quarter excess Input VAT carry-over). If Input VAT exceeds Output VAT, your VAT Payable is ₱0 and the remaining excess carries forward to the next taxable quarter."
+      },
+      {
+        heading: "₱3,000,000 VAT Threshold & EOPT Act Rules",
+        body: "Under the TRAIN Law (RA 10963), businesses and professionals whose gross annual sales do not exceed ₱3,000,000 may remain Non-VAT and pay 3% Percentage Tax (Section 116 NIRC, BIR Form 2551Q), or—for qualified self-employed individuals—elect the 8% flat income tax on gross sales exceeding ₱250,000. Once gross annual sales exceed ₱3,000,000, 12% VAT registration becomes mandatory. Under the Ease of Paying Taxes (EOPT) Act (RA 11976), a unified Invoice is now the primary supporting document for both sales of goods and services."
+      }
+    ],
+    howToUse: [
+      "Choose your mode tab: 12% VAT Invoice, VAT Payable (2550Q), or Non-VAT 3% (2551Q).",
+      "In Invoice mode, enter the peso amount, choose VAT-Exclusive or VAT-Inclusive, and optionally select an EWT rate (0%–15%).",
+      "In VAT Payable mode, enter VATable Sales, VATable Purchases, and any prior excess Input VAT to compute net 2550Q tax due.",
+      "In Non-VAT mode, enter quarterly or annual gross sales to calculate 3% Percentage Tax, check the ₱3,000,000 VAT threshold, and compare with the 8% flat tax option."
+    ],
+    faqs: [
+      { q: "How do I compute 12% VAT inclusive vs. VAT exclusive in the Philippines?", a: "For VAT-exclusive prices, multiply the base amount by 0.12 and add it to the total. For VAT-inclusive prices, divide the total by 1.12 to get the VATable sales, then subtract that from the total to find the 12% VAT." },
+      { q: "When is VAT registration mandatory with the BIR?", a: "Under the TRAIN Law (RA 10963), VAT registration is mandatory once your gross annual sales or receipts exceed ₱3,000,000 within a 12-month period." },
+      { q: "What is the Non-VAT tax rate in the Philippines?", a: "Non-VAT registered businesses with gross annual sales not exceeding ₱3,000,000 generally pay 3% Percentage Tax (BIR Form 2551Q) on gross sales. Qualified self-employed individuals may alternatively elect the 8% flat income tax on gross sales exceeding ₱250,000 in lieu of graduated income tax and 3% percentage tax." },
+      { q: "Is Expanded Withholding Tax (EWT) computed on the VAT-inclusive amount?", a: "No. Under BIR regulations, EWT is always computed on the VAT-exclusive (Vatable Sales) amount, never on the 12% VAT component." },
+      { q: "What changed for VAT invoicing under the Ease of Paying Taxes (EOPT) Act?", a: "Under RA 11976 (EOPT Act), the primary supporting document for both sales of goods and services is now a unified Invoice (rather than Official Receipts for services), and VAT timing is streamlined based on gross sales." }
+    ],
+    relatedTools: ["bir-withholding-tax-calculator", "vat-reverse-calculator", "income-tax-calculator", "leave-conversion-calculator-ph", "sec-registration-fee-calculator-ph"]
+  },
+  "tiktok-live-diamonds-calculator": {
+    seoTitle: "TikTok Live Coins, Diamonds & Agency Payout Calculator",
+    metaDescription: "Convert TikTok LIVE Coins to Diamonds and USD instantly. Estimate creator take-home payout, TikTok's ~50% cut, and agency commission splits (0%–30%) free.",
+    applicationCategory: "UtilitiesApplication",
+    priceCurrency: "USD",
+    categoryLabel: "TikTok Creator Tool",
+    longDescription: "Understanding how TikTok LIVE gifts turn into real cash requires tracking three layers: the Coins viewers purchase, the Diamonds credited to the creator after TikTok's ~50% platform share, and any LIVE agency commission split negotiated with a creator network.\n\nOur TikTok LIVE Coins, Diamonds & Agency Payout Calculator lets streamers, talent managers, and viewers convert Diamonds, Gift Coins, or popular gift presets (Rose, Galaxy, Whale Diving, Lion, TikTok Universe) into USD and local currencies (PHP, VND, EUR, GBP, IDR) in real time.",
+    sections: [
+      {
+        heading: "How TikTok Converts Coins to Diamonds and USD",
+        body: "When a viewer sends a LIVE gift, TikTok converts roughly 50% of the gift's Coin value into Diamonds in the creator's LIVE balance (2 Coins ≈ 1 Diamond). At TikTok's baseline estimated payout rate of $0.005 per Diamond, 200 Diamonds equal $1.00 USD and 1,000 Diamonds equal $5.00 USD. Viewers who recharge on desktop web (tiktok.com/coin) pay roughly $1.05 per 100 Coins, whereas mobile app recharges cost ~$1.40 per 100 Coins due to App Store and Google Play fees."
+      },
+      {
+        heading: "Creator vs. TikTok LIVE Agency Commission Splits",
+        body: "Official TikTok LIVE Creator Networks (agencies) often operate at 0% creator commission—receiving performance bonuses directly from TikTok while providing ban-appeal support, battle scheduling, and coaching. Independent talent agencies or multi-channel networks (MCNs) may charge 10% to 30% of gross LIVE payouts in exchange for studio equipment, production, or brand-deal management. Use the commission split presets above to see your exact net take-home pay."
+      },
+      {
+        heading: "TikTok Diamonds to USD Reference Table",
+        body: "Below is a quick baseline reference using $0.005 per Diamond and an illustrative ₱58.50/USD exchange rate (before agency commission or payment-processor fees):",
+        table: {
+          headers: ["Diamonds Earned", "Approx. Gift Coins", "Creator Gross (USD)", "Est. Value (PHP)"],
+          rows: [
+            ["100", "200", "$0.50", "₱29.25"],
+            ["1,000", "2,000", "$5.00", "₱292.50"],
+            ["5,000", "10,000", "$25.00", "₱1,462.50"],
+            ["10,000", "20,000", "$50.00", "₱2,925.00"],
+            ["50,000", "100,000", "$250.00", "₱14,625.00"],
+            ["100,000", "200,000", "$500.00", "₱29,250.00"],
+            ["1,000,000", "2,000,000", "$5,000.00", "₱292,500.00"]
+          ]
+        }
+      }
+    ],
+    howToUse: [
+      "Select your calculation mode: By Diamonds Received, By Gift Coins Sent, or By Popular Gift Preset (Rose, Galaxy, Lion, TikTok Universe).",
+      "Enter the quantity of Diamonds, Coins, or gifts received during your TikTok LIVE session.",
+      "Select your Agency Commission Split (0% for solo/official 0% networks, or 10%–30% for private agencies).",
+      "Pick your preferred Local Currency (USD, PHP, VND, EUR, GBP, IDR) and optionally fine-tune the Diamond rate or FX rate in Advanced settings."
+    ],
+    faqs: [
+      { q: "How much is 1,000 Diamonds worth on TikTok LIVE?", a: "At TikTok's baseline estimated rate of $0.005 per Diamond, 1,000 Diamonds equals approximately $5.00 USD (200 Diamonds = $1.00 USD), though exact payouts can vary by country and LIVE reward tiers." },
+      { q: "How do TikTok Coins convert to Diamonds?", a: "When viewers send LIVE gifts, roughly 50% of the Coin value converts into Diamonds for the creator (for example, a 1,000-Coin Galaxy gift yields about 500 Diamonds, or ~$2.50 USD)." },
+      { q: "How much commission do TikTok LIVE agencies take?", a: "TikTok does not mandate a fixed agency fee. Official creator networks may charge 0% commission (earning platform bonuses directly from TikTok), while independent agencies typically negotiate 10% to 30% depending on services provided." },
+      { q: "How much does a TikTok Lion or TikTok Universe pay the creator?", a: "A Lion costs 29,999 Coins (~15,000 Diamonds ≈ $75 USD to the creator before agency splits). A TikTok Universe costs 44,999 Coins (~22,500 Diamonds ≈ $112.50 USD)." },
+      { q: "Why do TikTok Coins cost less on desktop web than in the mobile app?", a: "Buying Coins on tiktok.com/coin avoids Apple App Store and Google Play in-app purchase commissions (up to 30%), saving viewers around 25%–30% per Coin." }
+    ],
+    relatedTools: ["tiktok-commission-calculator", "tiktok-shop-profit-calculator", "tt-engagement-rate", "tiktok-affiliate-roi-calculator", "youtube-money-calculator"]
+  },
+  "sec-registration-fee-calculator-ph": {
+    seoTitle: "SEC Registration Fee Calculator Philippines (Stock & OPC)",
+    metaDescription: "Estimate Philippine SEC incorporation fees for Stock Corporations, OPCs, and Non-Stock entities. Computes 1/5 of 1% (0.2%) filing fee, LRF, By-Laws & total.",
+    applicationCategory: "BusinessApplication",
+    priceCurrency: "PHP",
+    categoryLabel: "Accounting Tool",
+    longDescription: "Registering a company with the Securities and Exchange Commission (SEC) in the Philippines requires budgeting for several statutory government fees: the primary Articles of Incorporation filing fee, the 1% Legal Research Fee (LRF), By-Laws registration, Name Verification, and Stock & Transfer Book (STB) registration.\n\nOur SEC Philippines Registration Fee Calculator applies the official statutory formulas for Domestic Stock Corporations, One Person Corporations (OPCs), Non-Stock Corporations, and Partnerships—including optional MSME filing-fee discount modeling—so founders and corporate secretaries can estimate eSPARC registration costs upfront.",
+    sections: [
+      {
+        heading: "How SEC Stock Corporation & OPC Filing Fees Are Calculated (0.2% Rule)",
+        body: "For Domestic Stock Corporations, One Person Corporations (OPCs), and Partnerships, the SEC filing fee for Articles of Incorporation/Partnership is 1/5 of 1% (0.2% or 0.002) of the Authorized Capital Stock (ACS) or the subscription price of the subscribed capital stock, whichever is higher, subject to a statutory minimum of ₱2,000. On top of the filing fee, the SEC collects a mandatory Legal Research Fee (LRF) equal to 1% of the filing fee (minimum ₱10; ₱20 at the ₱2,000 floor)."
+      },
+      {
+        heading: "Stock Corporation vs. One Person Corporation (OPC) vs. Non-Stock Fees",
+        body: "A regular Domestic Stock Corporation pays the 0.2% filing fee (min ₱2,000), 1% LRF, ₱1,010 By-Laws fee, ₱100 Name Reservation, and ₱470 Stock & Transfer Book (STB) fee. Under the Revised Corporation Code, a One Person Corporation (OPC) does not file corporate By-Laws—saving ₱1,010 immediately. Non-Stock Corporations pay a ₱1,000 base filing fee, ₱10 LRF, ₱1,010 By-Laws fee, and ₱100 Name Reservation."
+      },
+      {
+        heading: "SEC Fee Examples by Authorized Capital Stock",
+        body: "Illustrative total SEC fees including Name Reservation (₱100) and Stock & Transfer Book (₱470) at 0% MSME discount:",
+        table: {
+          headers: ["Authorized Capital Stock", "Filing Fee (0.2%)", "LRF (1%)", "Stock Corp Total (w/ By-Laws)", "OPC Total (No By-Laws)"],
+          rows: [
+            ["₱100,000", "₱2,000.00", "₱20.00", "₱3,600.00", "₱2,590.00"],
+            ["₱1,000,000", "₱2,000.00", "₱20.00", "₱3,600.00", "₱2,590.00"],
+            ["₱2,000,000", "₱4,000.00", "₱40.00", "₱5,620.00", "₱4,610.00"],
+            ["₱5,000,000", "₱10,000.00", "₱100.00", "₱11,680.00", "₱10,670.00"],
+            ["₱10,000,000", "₱20,000.00", "₱200.00", "₱21,780.00", "₱20,770.00"]
+          ]
+        }
+      }
+    ],
+    howToUse: [
+      "Select your Philippine SEC entity type: Domestic Stock Corporation, One Person Corporation (OPC), Non-Stock Corporation, or Partnership.",
+      "Enter your Authorized Capital Stock (ACS) in Philippine Pesos (₱) and optional Subscription Price if higher than ACS.",
+      "Toggle Name Reservation (₱100) and Stock & Transfer Book (₱470) as needed, and optionally enter an MSME discount percentage.",
+      "Review the line-by-line SEC statutory fee breakdown and click Copy Fee Breakdown for your incorporation budget."
+    ],
+    faqs: [
+      { q: "How is the Philippine SEC registration fee calculated for a Stock Corporation?", a: "The filing fee for Articles of Incorporation is 1/5 of 1% (0.2%) of the Authorized Capital Stock (ACS) or the subscription price of subscribed capital stock, whichever is higher, subject to a ₱2,000 minimum." },
+      { q: "Does a One Person Corporation (OPC) pay a By-Laws fee?", a: "No. Under the Revised Corporation Code, an OPC is not required to submit corporate By-Laws, saving the ₱1,010 By-Laws registration fee required for regular stock corporations." },
+      { q: "What is the Legal Research Fee (LRF) on SEC registrations?", a: "The Legal Research Fee is a mandatory statutory charge equal to 1% of the primary SEC filing fee (minimum ₱10; ₱20 when the filing fee is at the ₱2,000 floor)." },
+      { q: "Is there a minimum Authorized Capital Stock to register with the SEC?", a: "Under the Revised Corporation Code, domestic stock corporations and OPCs generally have no statutory minimum paid-up capital requirement unless governed by special laws (such as foreign-owned domestic market enterprises or regulated industries)." },
+      { q: "Are there SEC fee discounts for MSMEs in the Philippines?", a: "The SEC periodically offers targeted filing fee reductions for qualified Micro, Small, and Medium Enterprises (MSMEs) under special memorandum circulars (such as SEC MC No. 8, s. 2025). Always confirm current eligibility in the SEC eSPARC portal." }
+    ],
+    relatedTools: ["bir-vat-calculator-ph", "bir-withholding-tax-calculator", "startup-cost-calculator", "leave-conversion-calculator-ph"]
   }
 };
 
 export function getToolContent(tool: Tool): ToolContent {
   const override = OVERRIDES[tool.slug] ?? {};
   return {
+    seoTitle: override.seoTitle,
+    applicationCategory: override.applicationCategory,
+    priceCurrency: override.priceCurrency,
     categoryLabel: override.categoryLabel ?? (CATEGORY_LABEL[tool.categorySlug] ?? "Online Tool"),
     metaDescription: override.metaDescription,
     longDescription: override.longDescription ?? defaultLongDescription(tool),
+    sections: override.sections,
     useCases: override.useCases,
     howToUse: override.howToUse ?? defaultHowToUse(tool),
     faqs: override.faqs ?? defaultFaqs(tool),
@@ -1531,6 +1807,10 @@ export function getToolContent(tool: Tool): ToolContent {
 
 
 export function toolPageTitle(tool: Tool): string {
+  const override = OVERRIDES[tool.slug];
+  if (override?.seoTitle) {
+    return override.seoTitle.length <= 50 ? `${override.seoTitle} | Nexatools` : override.seoTitle;
+  }
   const label = CATEGORY_LABEL[tool.categorySlug] ?? "Online Tool";
   return `${tool.name} — Free Online ${label} | Nexatools`;
 }

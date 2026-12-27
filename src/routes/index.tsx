@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site-layout";
 import { ToolCard } from "@/components/tool-card";
 import { CATEGORIES, TOOLS, featuredTools } from "@/lib/tools-data";
-import { SITE_URL, abs } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import { CategoryIcon } from "@/components/category-icon";
 
 const TITLE = `Nexatools — ${TOOLS.length}+ Free Online Tools Powered by AI`;
@@ -22,34 +22,6 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Nexatools",
-          url: SITE_URL,
-          description:
-            `Nexatools is a multi-tool SaaS platform offering ${TOOLS.length}+ free online tools for PDF, image, AI, social media and developer workflows.`,
-          slogan: `${TOOLS.length}+ Free Online Tools Powered by AI`,
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Nexatools",
-          url: SITE_URL,
-          potentialAction: {
-            "@type": "SearchAction",
-            target: abs("/tools?q={search_term_string}"),
-            "query-input": "required name=search_term_string",
-          },
-        }),
-      },
-    ],
   }),
   component: Index,
 });

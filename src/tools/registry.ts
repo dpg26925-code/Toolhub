@@ -233,7 +233,7 @@ export const TOOL_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> =
   "overtime-calculator-philippines": lazy(() => import("./ph/overtime-calculator-philippines")),
   "holiday-pay-calculator-ph": lazy(() => import("./ph/holiday-pay-calculator-ph")),
   "night-shift-differential-calculator": lazy(() => import("./ph/night-shift-differential-calculator")),
-  "tiktok-shop-fee-calculator": lazy(() => import("./br/tiktok-shop-fee-calculator")),
+  "calculadora-taxas-tiktok-shop": lazy(() => import("./br/tiktok-shop-fee-calculator")),
   "calculadora-margem-lucro": lazy(() => import("./br/calculadora-margem-lucro")),
   "calculadora-frete-gratis": lazy(() => import("./br/calculadora-frete-gratis")),
   "calculadora-cupom-desconto": lazy(() => import("./br/calculadora-cupom-desconto")),
@@ -460,4 +460,10 @@ Object.assign(TOOL_REGISTRY, import.meta.env.SSR ? {} : {
   "dropshipping-product-research": lazy(() => import("./dropshipping-calculator")),
   "stock-profit-calculator": lazy(() => import("./stock-profit-calculator")),
   "stock-market-profit-calculator": lazy(() => import("./stock-profit-calculator")),
+  // 5 Priority SEO Tools (Trader, PH Payroll/Tax/SEC, TikTok LIVE)
+  "binary-options-money-management-calculator": lazy(() => import("./binary-options-money-management-calculator")),
+  "leave-conversion-calculator-ph": lazy(() => import("./leave-conversion-calculator-ph")),
+  "bir-vat-calculator-ph": lazy(() => import("./bir-vat-calculator-ph")),
+  "tiktok-live-diamonds-calculator": lazy(() => import("./tiktok-live-diamonds-calculator")),
+  "sec-registration-fee-calculator-ph": lazy(() => import("./sec-registration-fee-calculator-ph")),
 });

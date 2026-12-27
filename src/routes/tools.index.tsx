@@ -20,6 +20,19 @@ export const Route = createFileRoute("/tools/")({
         { property: "og:url", content: abs("/tools") },
       ],
       links: [{ rel: "canonical", href: abs("/tools") }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+              { "@type": "ListItem", position: 2, name: "Tools", item: abs("/tools") },
+            ],
+          }),
+        },
+      ],
     };
   },
   component: ToolsIndex,

@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import { DESTINATIONS, haversine } from "./_travel";
 
 type Mode = "driving" | "walking" | "cycling";
@@ -35,9 +37,21 @@ export default function DrivingDistanceCalculator() {
   }, [a, b, mode, route, mpg, fuelPrice]);
 
   const fmtHours = (h: number) => {
-    const hh = Math.floor(h);
-    const mm = Math.round((h - hh) * 60);
+    const totalMins = Math.round(h * 60);
+    const hh = Math.floor(totalMins / 60);
+    const mm = totalMins % 60;
     return `${hh}h ${String(mm).padStart(2, "0")}m`;
+  };
+
+  const swapCities = () => {
+    setFrom(to);
+    setTo(from);
+  };
+
+  const copySummary = () => {
+    const text = `${a.city} to ${b.city} (${MODE[mode].label}): ${r.km.toFixed(0)} km (${r.mi.toFixed(0)} mi), est. ${fmtHours(r.hours)}${mode === "driving" ? `, fuel ~$${r.fuelCost.toFixed(2)}` : ""}`;
+    navigator.clipboard?.writeText(text);
+    toast.success("Trip summary copied");
   };
 
   const pad = 2;
@@ -90,6 +104,15 @@ export default function DrivingDistanceCalculator() {
             </div>
           </>
         )}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" size="sm" onClick={swapCities}>
+          ⇄ Swap origin & destination
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={copySummary}>
+          Copy trip summary
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
