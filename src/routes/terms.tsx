@@ -1,20 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site-layout";
+import { abs } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
       { title: "Terms of Service — Nexatools" },
-      { name: "description", content: "Terms of service for using Nexatools." },
+      { name: "description", content: "Terms of service for using Nexatools online tools, calculators, APIs, and accounts." },
       { property: "og:title", content: "Terms of Service — Nexatools" },
-      { property: "og:description", content: "Terms of service for using Nexatools." },
+      { property: "og:description", content: "Terms of service for using Nexatools online tools, calculators, APIs, and accounts." },
+      { property: "og:url", content: abs("/terms") },
     ],
+    links: [{ rel: "canonical", href: abs("/terms") }],
   }),
   component: () => (
     <SiteLayout>
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <h1 className="text-4xl font-bold tracking-tight">Terms of Service</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Last updated: {new Date().toLocaleDateString()}</p>
+        <p className="mt-4 text-sm text-muted-foreground">Last updated: December 27, 2026</p>
         <div className="prose prose-slate mt-8 max-w-none space-y-6 text-muted-foreground">
           <p>These Terms of Service ("Terms") govern your use of nexatools.cloud and the tools, APIs and content available through it (the "Service"), operated by Nexatools ("we", "us"). By creating an account or using the Service, you agree to these Terms.</p>
 
@@ -36,8 +39,8 @@ export const Route = createFileRoute("/terms")({
           <h2 className="text-xl font-semibold text-foreground">6. Intellectual property</h2>
           <p>The Nexatools brand, website design and source code are owned by us. Open-source components remain under their respective licences.</p>
 
-          <h2 className="text-xl font-semibold text-foreground">7. AI output disclaimer</h2>
-          <p>AI-generated Output may contain errors or omissions. You are responsible for reviewing Output before relying on or publishing it. We provide no warranty as to accuracy, completeness or fitness for a particular purpose.</p>
+          <h2 className="text-xl font-semibold text-foreground">7. Calculator &amp; AI Output Disclaimer</h2>
+          <p>Calculator estimates and AI-generated Output are provided for informational and educational purposes only and may contain errors or regional variations. Please review our full <Link to="/disclaimer" className="text-primary underline">Disclaimer</Link> before relying on financial, tax, payroll, or health outputs.</p>
 
           <h2 className="text-xl font-semibold text-foreground">8. Termination</h2>
           <p>You may close your account at any time from Dashboard → Settings. We may suspend or terminate accounts that breach these Terms, with a reasonable opportunity to cure where practical.</p>

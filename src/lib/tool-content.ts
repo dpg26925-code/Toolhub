@@ -1787,6 +1787,10 @@ The calculator distinguishes between Short-Term (<1 year, taxed at ordinary inco
   }
 };
 
+export function hasCustomToolContent(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(OVERRIDES, slug);
+}
+
 export function getToolContent(tool: Tool): ToolContent {
   const override = OVERRIDES[tool.slug] ?? {};
   return {

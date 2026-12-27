@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/site-layout";
 import { ToolShell } from "@/components/tool-shell";
 import { getTool, getCategory } from "@/lib/tools-data";
 import { TOOL_REGISTRY } from "@/tools/registry";
-import { getToolContent, toolMetaDescription, toolPageTitle } from "@/lib/tool-content";
+import { getToolContent, hasCustomToolContent, toolMetaDescription, toolPageTitle } from "@/lib/tool-content";
 import { abs } from "@/lib/site";
 
 export const Route = createFileRoute("/tools/$slug")({
@@ -38,10 +38,12 @@ export const Route = createFileRoute("/tools/$slug")({
     const description = toolMetaDescription(tool);
     const url = abs(`/tools/${params.slug}`);
     const content = getToolContent(tool);
+    const isIndexed = hasCustomToolContent(tool.slug);
     return {
       meta: [
         { title },
         { name: "description", content: description },
+        ...(!isIndexed ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { CATEGORIES, TOOLS } from "@/lib/tools-data";
+import { hasCustomToolContent } from "@/lib/tool-content";
 import { SITE_URL } from "@/lib/site";
 import { listStaticBlogSlugs } from "@/generated/blog-index";
 
@@ -43,13 +44,15 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0", lastmod: SITE_LASTMOD },
           { path: "/tools", changefreq: "weekly", priority: "0.9", lastmod: SITE_LASTMOD },
           { path: "/pricing", changefreq: "monthly", priority: "0.8", lastmod: SITE_LASTMOD },
-          { path: "/about", changefreq: "monthly", priority: "0.5", lastmod: SITE_LASTMOD },
+          { path: "/about", changefreq: "monthly", priority: "0.6", lastmod: SITE_LASTMOD },
+          { path: "/contact", changefreq: "monthly", priority: "0.6", lastmod: SITE_LASTMOD },
+          { path: "/disclaimer", changefreq: "yearly", priority: "0.4", lastmod: SITE_LASTMOD },
           { path: "/faq", changefreq: "monthly", priority: "0.5", lastmod: SITE_LASTMOD },
           { path: "/blog", changefreq: "weekly", priority: "0.8", lastmod: SITE_LASTMOD },
           { path: "/terms", changefreq: "yearly", priority: "0.3", lastmod: SITE_LASTMOD },
           { path: "/privacy", changefreq: "yearly", priority: "0.3", lastmod: SITE_LASTMOD },
           ...CATEGORIES.map((c) => ({ path: `/categories/${c.slug}`, changefreq: "weekly", priority: "0.7", lastmod: SITE_LASTMOD })),
-          ...TOOLS.map((t) => ({
+          ...TOOLS.filter((t) => hasCustomToolContent(t.slug)).map((t) => ({
             path: `/tools/${t.slug}`,
             changefreq: "weekly",
             priority: PRIORITY_TOOL_SLUGS.has(t.slug) ? "0.9" : "0.7",

@@ -27,11 +27,13 @@ export function SiteFooter() {
         ]} />
         <FooterCol title="Company" links={[
           { to: "/about", label: "About" },
+          { to: "/contact", label: "Contact" },
           { to: "/faq", label: "FAQ" },
         ]} />
         <FooterCol title="Legal" links={[
           { to: "/terms", label: "Terms" },
           { to: "/privacy", label: "Privacy" },
+          { to: "/disclaimer", label: "Disclaimer" },
         ]} />
       </div>
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
